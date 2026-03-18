@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucy M. López Cabré | Arquitectura Integral</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;900&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-yellow: #f0ff00;
+            --vibrant-orange: #ff5c00;
+            --dark-space: #0a0a0a;
+            --whatsapp-green: #25D366;
+        }
+
+        body {
+            font-family: 'Unbounded', sans-serif;
+            background-color: var(--dark-space);
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            background: var(--neon-yellow);
+            color: black;
+            padding: 10px 0;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            transform: rotate(-2deg) scale(1.1);
+            z-index: 50;
+            position: fixed;
+            top: 0;
+            width: 100%;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        .hero-visual {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at 20% 30%, #1a1a1a 0%, #000 100%);
+        }
+
+        .hero-image-floating {
+            position: absolute;
+            right: 5%;
+            top: 20%;
+            width: 35%;
+            max-width: 500px;
+            z-index: 5;
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(240, 255, 0, 0.2)) grayscale(100%);
+            border-radius: 40px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .giant-text {
+            font-size: clamp(3.5rem, 12vw, 10rem);
+            line-height: 0.85;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+            z-index: 10;
+            position: relative;
+        }
+
+        .outline-text {
+            -webkit-text-stroke: 2px rgba(255,255,255,0.2);
+            color: transparent;
+        }
+
+        .nav-link {
+            text-transform: uppercase;
+            font-weight: 900;
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            transition: 0.3s;
+            color: rgba(255,255,255,0.6);
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            color: var(--neon-yellow);
+        }
+
+        .service-card {
+            background: #111;
+            border: 1px solid #222;
+            padding: 2rem 1.25rem;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            text-align: center; 
+            justify-content: flex-start;
+            min-height: 280px; 
+            height: 100%;
+        }
+
+        .service-card.highlight {
+            background: var(--neon-yellow);
+            color: black;
+        }
+
+        .service-icon {
+            font-size: 1.8rem;
+            margin-bottom: 1.25rem;
+            color: var(--neon-yellow);
+            flex-shrink: 0;
+        }
+
+        .highlight .service-icon {
+            color: black;
+        }
+
+        .service-title {
+            font-size: 0.95rem; 
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 0.85rem;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            flex-shrink: 0;
+            color: white;
+            width: 100%;
+        }
+
+        .highlight .service-title {
+            color: black;
+        }
+
+        .service-desc {
+            font-size: 0.72rem; 
+            line-height: 1.6;
+            color: #a1a1aa; 
+            max-width: 90%;
+        }
+
+        .highlight .service-desc {
+            color: rgba(0, 0, 0, 0.85);
+            font-weight: 500;
+        }
+
+        .card-custom {
+            position: relative;
+            background: #000;
+            border: 1px solid #222;
+            transition: 0.4s;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .card-custom img {
+            width: 100%;
+            height: 100%;
+            transition: 0.5s ease;
+            object-fit: cover;
+        }
+
+        .contact-circle-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: 0.4s;
+        }
+
+        .btn-mail { background: black; color: var(--neon-yellow); }
+        .btn-whatsapp { background: var(--whatsapp-green); color: white; }
+
+        /* Estilo de títulos de sección reducidos para mejor encaje */
+        .section-title {
+            font-size: clamp(2.2rem, 8vw, 6rem); /* Reducido de 2.5/10/7 a 2.2/8/6 */
+            line-height: 1.1;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+        }
+
+        @media (max-width: 1024px) {
+            .service-card { min-height: 260px; }
+            .service-title { font-size: 0.88rem; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-image-floating { display: none; }
+            .nav-container-flex { flex-direction: column; gap: 1rem; text-align: center; }
+            .nav-links-wrapper { justify-content: center; width: 100%; gap: 1rem; }
+            .service-card { min-height: auto; height: auto; padding: 2.5rem 1.5rem; }
+            .service-desc { max-width: 100%; }
+            
+            /* Ajuste de seguridad para el título en pantallas pequeñas */
+            .section-title {
+                font-size: clamp(1.8rem, 9vw, 3rem);
+                word-wrap: break-word;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Marquee -->
+    <div class="marquee-container fixed top-0 w-full z-50">
+        <div class="marquee-content">
+            ARQUITECTURA • DISEÑO • RENDERS 3D • AMBIENTACIÓN • REMODELACIÓN • TRABAJOS A DISTANCIA • LUCY M. LÓPEZ CABRÉ •&nbsp;
+        </div>
+        <div class="marquee-content">
+            ARQUITECTURA • DISEÑO • RENDERS 3D • AMBIENTACIÓN • REMODELACIÓN • TRABAJOS A DISTANCIA • LUCY M. LÓPEZ CABRÉ •&nbsp;
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="fixed top-14 left-0 w-full z-40 bg-black/50 backdrop-blur-md border-b border-white/5">
+        <div class="container mx-auto px-6 py-5">
+            <div class="flex justify-center md:justify-end items-center nav-container-flex">
+                <div class="flex gap-6 md:gap-10 nav-links-wrapper items-center">
+                    <a href="#inicio" class="nav-link">Inicio</a>
+                    <a href="#servicios" class="nav-link">Servicios</a>
+                    <a href="#portafolio" class="nav-link">Portafolio</a>
+                    <a href="#contacto" class="nav-link">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero-visual pt-20">
+        <div class="hero-image-floating">
+            <img src="https://i.imgur.com/Wpq2XXG.jpeg" alt="[Imagen de diseño de interiores arquitectónico]">
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-5xl">
+                <h1 class="giant-text mb-8">
+                    ARQUI<br><span class="outline-text italic font-serif">TECTURA</span><br><span class="text-yellow-400">INTEGRAL</span>
+                </h1>
+                <p class="text-xl max-w-lg mb-12 font-light text-gray-300">
+                    Diseño de espacios con visión técnica y estética, desde Venezuela para el mundo.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#portafolio" class="bg-orange-600 hover:bg-orange-700 text-white px-10 py-4 font-black uppercase text-sm transition-all">Ver Portafolio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-32 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="mb-20 text-center md:text-left">
+                <h2 class="section-title italic leading-none tracking-tighter">
+                    Mis <span class="text-yellow-400">Servicios</span>
+                </h2>
+                <div class="h-1 w-32 bg-yellow-400 mt-6 mx-auto md:mx-0"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <h3 class="service-title">Diseño Arquitectónico</h3>
+                    <p class="service-desc">
+                        Desarrollo de proyectos desde cero, integrando funcionalidad, estética y normativa técnica vigente.
+                    </p>
+                </div>
+
+                <div class="service-card highlight">
+                    <div class="service-icon"><i class="fa-solid fa-cube"></i></div>
+                    <h3 class="service-title">Visualización 3D</h3>
+                    <p class="service-desc">
+                        Renders fotorrealistas de alta calidad para visualizar cada detalle de tu proyecto antes de construirlo.
+                    </p>
+                </div>
+
+                <div class="service-card highlight">
+                    <div class="service-icon"><i class="fa-solid fa-couch"></i></div>
+                    <h3 class="service-title">Interiorismo Integral</h3>
+                    <p class="service-desc">
+                        Selección de materiales, mobiliario e iluminación para crear atmósferas y espacios únicos.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-hammer"></i></div>
+                    <h3 class="service-title">Remodelaciones</h3>
+                    <p class="service-desc">
+                        Transformación de espacios existentes optimizando su potencial y renovando su imagen arquitectónica.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portafolio -->
+    <section id="portafolio" class="py-32 bg-zinc-950">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-custom aspect-[3/4]"><img src="https://i.imgur.com/Gf1aq7r.jpeg" alt="[Imagen de render de un espacio]"></div>
+                <div class="card-custom aspect-[3/4]"><img src="https://i.imgur.com/IqjqPzC.jpeg" alt="[Imagen de render de arquitectura]"></div>
+                <div class="card-custom aspect-[3/4]"><img src="https://i.imgur.com/m5gFyLh.jpeg" alt="[Imagen de diseño interior]"></div>
+                <div class="card-custom aspect-[3/4]"><img src="https://i.imgur.com/f9eVRO3.png" alt="[Imagen de render arquitectónico]"></div>
+                <div class="card-custom aspect-[3/4]"><img src="https://i.imgur.com/W6DYpgB.jpeg" alt="[Imagen de espacio moderno]"></div>
+                <div class="card-custom aspect-[3/4]"><img src="https://i.imgur.com/hxUWYu9.png" style="object-position: top;" alt="[Imagen de proyecto de arquitectura]"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-32 bg-black">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <h2 class="section-title italic mb-6 tracking-tighter">¿Tienes un <span class="text-yellow-400">Proyecto?</span></h2>
+            <p class="text-zinc-400 text-xl uppercase tracking-widest font-light">Cuéntame tu idea y la haremos realidad.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-24 bg-yellow-400 text-black text-center px-6">
+        <div class="flex justify-center gap-8 mb-16">
+            <a href="mailto:lmlcabre@gmail.com" class="contact-circle-btn btn-mail"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://wa.me/584143114927" target="_blank" class="contact-circle-btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <p class="text-4xl md:text-5xl font-black uppercase mb-2">LUCY M. LÓPEZ CABRÉ</p>
+        <p class="text-lg font-black uppercase opacity-70 tracking-tighter">Arquitecto Renderista</p>
+    </footer>
+
+</body>
+</html>
